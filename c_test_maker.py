@@ -25,6 +25,21 @@ def compute_c_test(input_text_array):
         new_text_ary.append(replaced)
 
     return new_text_ary
+
+def get_replaced_words(input_text_array):
+    count = 0
+    replaced_words_ary = []
+
+    for i in range(len(input_text_ary)):
+        if i % 2 == 0:
+            continue
+        else:
+            replaced_words_ary.append(input_text_ary[i])
+            count += 1
+    
+    replaced_words_ary.append(str(count))
+
+    return replaced_words_ary
 # %%
 
 def read_file(file_path):
@@ -67,7 +82,8 @@ if __name__ == "__main__":
         output_file = "c_test_" + input_file
         input_text_ary = read_file(input_file)
         c_test_text = compute_c_test(input_text_ary)
-        write_to_file(output_file, c_test_text)
+        replaced_words = get_replaced_words(input_text_ary)
+        write_to_file(output_file, c_test_text + ['\n'] + replaced_words)
 
     else:
         print("Please provide the input file path as a command-line argument.")
